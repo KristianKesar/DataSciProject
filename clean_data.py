@@ -1,11 +1,14 @@
 import sqlite3
+
+import numpy as np
 import pandas as pd
 
 DATABASE = "nba.db"
 
-# NOTE: these parsers are based on guessed formats ("12ft", "1st quarter",
-# "05:32", "led by 5", "3-pointer"). Check them against your check_values.py
-# output and adjust if your data looks different.
+# Kristian Kesar, C00296348
+# Cleans the raw `seasons` table into a model-ready `shots_clean` table.
+# score_margin comes from the running `score` column (shooting team first,
+# e.g. "7-6" = leading by 1); `status` only says leads / trails / tied.
 
 
 def to_number(series):
@@ -29,11 +32,12 @@ def time_to_seconds(series):
     return minutes * 60 + seconds
 
 
-def status_to_margin(series):
-    """'led by 5' -> 5, 'trailed by 2' -> -2, 'tied' -> 0."""
-    text = series.astype(str).str.lower()
-    margin = to_number(text).fillna(0)
-    return margin.where(~text.str.contains("trail"), -margin)
+def score_to_margin(series):
+    """Running score, shooting team first: '7-6' -> +1, '0-2' -> -2."""
+    parts = series.astype(str).str.split("-", n=1, expand=True)
+    own = pd.to_numeric(parts[0], errors="coerce")
+    opp = pd.to_numeric(parts[1], errors="coerce")
+    return own - opp
 
 
 conn = sqlite3.connect(DATABASE)
@@ -45,7 +49,7 @@ seasons = pd.read_sql("SELECT DISTINCT SEASON FROM seasons ORDER BY SEASON", con
 for season in seasons:
     df = pd.read_sql(
         "SELECT SEASON, match_id, player, team, shotX, shotY, quarter, "
-        "time_remaining, distance, status, shot_type, made "
+        "time_remaining, distance, status, score, shot_type, made "
         "FROM seasons WHERE SEASON = ?",
         conn, params=(season,),
     )
@@ -62,9 +66,16 @@ for season in seasons:
         "is_three": df["shot_type"].astype(str).str.contains("3").astype(int),
         "quarter": quarter_to_number(df["quarter"]),
         "seconds_left": time_to_seconds(df["time_remaining"]),
-        "score_margin": status_to_margin(df["status"]),
+        "score_margin": score_to_margin(df["score"]),
         "made": df["made"].astype(int),
     })
+
+    # Sanity check: the margin's sign must agree with the status column
+    status = df["status"].astype(str).str.lower()
+    expected = status.map({"leads": 1, "trails": -1, "tied": 0})
+    mismatch = (expected.notna() & (expected != np.sign(clean["score_margin"]))).sum()
+    if mismatch:
+        print(f"  WARNING {season}: {mismatch} rows where score and status disagree")
 
     # Report and drop any rows that couldn't be converted
     bad = clean.isna().any(axis=1)
@@ -74,6 +85,16 @@ for season in seasons:
 
     clean.to_sql("shots_clean", conn, if_exists="append", index=False)
     print(f"{season}: {len(clean):,} clean shots")
+
+# Season correction: the source files split seasons on 1 August, so the 2020
+# "bubble" games that finished the COVID-paused 2019-20 season were filed
+# under 2020-21. The real 2020-21 season started on 22 December 2020.
+moved = conn.execute("""
+    UPDATE shots_clean
+    SET season = '2019-20', season_start = 2019
+    WHERE SUBSTR(match_id, 1, 8) BETWEEN '20200801' AND '20201130'
+""").rowcount
+print(f"\nSeason correction: moved {moved:,} bubble-game shots from 2020-21 to 2019-20")
 
 conn.execute("CREATE INDEX idx_clean_season ON shots_clean(season_start)")
 conn.commit()
