@@ -1,9 +1,10 @@
+# Kristian Kesar, C00296348
 import glob
 import os
 import pandas as pd
 
 # Change this to the folder your CSVs are in
-FOLDER = "by_season"
+FOLDER = "data"
 
 # Load every CSV into a dictionary: {file name: dataframe}
 tables = {}

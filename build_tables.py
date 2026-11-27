@@ -1,9 +1,11 @@
+# Kristian Kesar, C00296348
 import glob
 import os
 import sqlite3
 import pandas as pd
 
-FOLDER = "by_season"
+# Change this to the folder your CSVs are in
+FOLDER = "data"
 DATABASE = "nba.db"
 
 # Start fresh each time
