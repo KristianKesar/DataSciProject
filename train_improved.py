@@ -181,3 +181,42 @@ plt.title("Permutation importance - tuned random forest")
 plt.tight_layout()
 plt.savefig("permutation_importance.png", dpi=150)
 plt.show()
+
+# %% ROC curves: how well each model ranks shots from likely to unlikely
+# (the area under each curve is the ROC AUC in the results table)
+from sklearn.calibration import calibration_curve
+from sklearn.metrics import roc_curve
+
+colours = ["#6c757d", "#c9082a", "#17408b"]
+plt.figure(figsize=(6.5, 6))
+probabilities = {}
+for (name, (model, features, _)), colour in zip(models.items(), colours):
+    prob = model.predict_proba(test[features])[:, 1]
+    probabilities[name] = prob
+    fpr, tpr, _ = roc_curve(test[TARGET], prob)
+    plt.plot(fpr, tpr, color=colour, linewidth=2,
+             label=f"{name} (AUC {comparison.loc[name, 'roc_auc']:.3f})")
+plt.plot([0, 1], [0, 1], color="grey", linestyle="--", linewidth=1, label="Random guessing (AUC 0.5)")
+plt.xlabel("False positive rate (misses predicted as makes)")
+plt.ylabel("True positive rate (makes caught)")
+plt.title("ROC curves - test seasons")
+plt.legend(fontsize=8, loc="lower right")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig("roc_curves.png", dpi=150)
+plt.show()
+
+# %% Calibration: when a model says "60% chance", do 60% of those shots go in?
+plt.figure(figsize=(6.5, 6))
+for (name, prob), colour in zip(probabilities.items(), colours):
+    observed, predicted = calibration_curve(test[TARGET], prob, n_bins=10, strategy="quantile")
+    plt.plot(predicted, observed, marker="o", color=colour, linewidth=2, label=name)
+plt.plot([0, 1], [0, 1], color="grey", linestyle="--", linewidth=1, label="Perfectly calibrated")
+plt.xlabel("Predicted probability of a make")
+plt.ylabel("Actual share of shots made")
+plt.title("Calibration - test seasons")
+plt.legend(fontsize=8)
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig("calibration.png", dpi=150)
+plt.show()

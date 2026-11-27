@@ -1,0 +1,11 @@
+# Data is too large for GitHub: download it from Kaggle (see README)
+nba.db
+*.db
+data/
+by_season/
+20[0-9][0-9]-[0-9][0-9].csv
+
+# Python and editor clutter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
