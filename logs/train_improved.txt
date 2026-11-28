@@ -1,0 +1,58 @@
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\train_improved.py:152: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\train_improved.py:165: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\train_improved.py:183: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\train_improved.py:207: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\train_improved.py:222: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loaded 4,613,003 shots
+League average make % (training seasons): 45.2%
+Train 3,113,009 (sample 500,000) | validate 669,073 | test 830,921
+Test baseline (always predict the majority): 53.8%
+  depth= 8, leaf= 20: validation AUC 0.6339 (12s)
+  depth= 8, leaf= 50: validation AUC 0.6338 (11s)
+  depth= 8, leaf=200: validation AUC 0.6337 (11s)
+  depth=12, leaf= 20: validation AUC 0.6335 (14s)
+  depth=12, leaf= 50: validation AUC 0.6336 (15s)
+  depth=12, leaf=200: validation AUC 0.6336 (14s)
+  depth=16, leaf= 20: validation AUC 0.6318 (18s)
+  depth=16, leaf= 50: validation AUC 0.6327 (17s)
+  depth=16, leaf=200: validation AUC 0.6331 (16s)
+Best: max_depth=8, min_samples_leaf=20
+Best threshold on validation: 0.54 (accuracy 62.3% vs 62.3% at 0.50)
+
+Test-season results:
+                                         threshold  accuracy  vs_baseline  roc_auc
+model                                                                             
+Logistic regression (original features)       0.50     0.609        0.072    0.633
+Logistic regression (+ new features)          0.50     0.615        0.077    0.629
+Random forest (tuned, + new features)         0.54     0.626        0.088    0.641
+
+Logistic regression coefficients (standardised):
+distance_ft          -0.381
+dist_from_centre     -0.078
+quarter              -0.029
+score_margin          0.000
+shot_x                0.004
+seconds_left          0.025
+player_prior_shots    0.033
+shot_y                0.078
+player_prior_pct      0.094
+is_three              0.113
+shot_angle            0.131
+
+Permutation importance (drop in test AUC):
+shot_angle           -0.0006
+score_margin          0.0001
+quarter               0.0004
+shot_x                0.0007
+player_prior_pct      0.0020
+player_prior_shots    0.0020
+is_three              0.0020
+shot_y                0.0021
+seconds_left          0.0025
+dist_from_centre      0.0040
+distance_ft           0.0327

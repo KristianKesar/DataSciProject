@@ -1,0 +1,34 @@
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\era_stability.py:117: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loaded 4,613,003 shots
+Static models trained on 2,076,598 shots from 2000-2009
+  2010-11: static RF AUC 0.624, rolling RF AUC 0.629
+  2011-12: static RF AUC 0.629, rolling RF AUC 0.631
+  2012-13: static RF AUC 0.628, rolling RF AUC 0.630
+  2013-14: static RF AUC 0.624, rolling RF AUC 0.626
+  2014-15: static RF AUC 0.628, rolling RF AUC 0.631
+  2015-16: static RF AUC 0.622, rolling RF AUC 0.627
+  2016-17: static RF AUC 0.622, rolling RF AUC 0.630
+  2017-18: static RF AUC 0.634, rolling RF AUC 0.634
+  2018-19: static RF AUC 0.638, rolling RF AUC 0.640
+  2019-20: static RF AUC 0.636, rolling RF AUC 0.642
+  2020-21: static RF AUC 0.627, rolling RF AUC 0.633
+  2021-22: static RF AUC 0.630, rolling RF AUC 0.642
+
+Results by test season:
+          shots  three_share  baseline_acc  static_lr_auc  static_lr_acc  static_rf_auc  static_rf_acc  rolling_rf_auc  rolling_rf_acc
+season                                                                                                                                
+2010-11  211597        0.220         0.541          0.607          0.597          0.624          0.619           0.629           0.622
+2011-12  173987        0.224         0.552          0.609          0.603          0.629          0.628           0.631           0.629
+2012-13  214469        0.242         0.547          0.610          0.601          0.628          0.625           0.630           0.625
+2013-14  217729        0.258         0.544          0.611          0.602          0.624          0.622           0.626           0.623
+2014-15  218629        0.268         0.551          0.615          0.603          0.628          0.623           0.631           0.625
+2015-16  221722        0.284         0.548          0.614          0.602          0.622          0.618           0.627           0.621
+2016-17  222572        0.316         0.541          0.618          0.605          0.622          0.617           0.630           0.619
+2017-18  224779        0.336         0.539          0.624          0.614          0.634          0.628           0.634           0.628
+2018-19  233105        0.358         0.539          0.630          0.617          0.638          0.632           0.640           0.630
+2019-20  201865        0.385         0.539          0.628          0.617          0.636          0.631           0.642           0.630
+2020-21  206438        0.390         0.533          0.625          0.610          0.627          0.619           0.633           0.619
+2021-22  189513        0.397         0.540          0.634          0.619          0.630          0.625           0.642           0.626
+
+Rolling minus static RF AUC: first test season +0.004, last test season +0.012

@@ -1,0 +1,28 @@
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\cluster_players.py:88: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\cluster_players.py:135: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\cluster_players.py:152: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\cluster_players.py:176: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loaded 1,499,994 shots from 2015-2021
+569 players with at least 500 shots
+  k=2: inertia 2,418, silhouette 0.379
+  k=3: inertia 1,860, silhouette 0.273
+  k=4: inertia 1,631, silhouette 0.233
+  k=5: inertia 1,436, silhouette 0.236
+  k=6: inertia 1,296, silhouette 0.231
+  k=7: inertia 1,197, silhouette 0.207
+  k=8: inertia 1,116, silhouette 0.214
+Using k = 2
+
+Cluster profiles (share of shots by zone):
+          rim  short_mid  long_mid  corner_three  above_break_three  three_share  make_pct  players                  name
+cluster                                                                                                                  
+0        50.1       26.7      11.7           3.4                8.1         11.5      53.1      160  Rim attackers / bigs
+1        25.0       16.7      13.7          12.5               32.1         44.6      43.0      409    Corner-three wings
+
+Example players (most shots) in each cluster:
+  Rim attackers / bigs: LeBron James, DeMar DeRozan, Giannis Antetokounmpo, Anthony Davis, Nikola Jokić, Nikola Vučević
+  Corner-three wings: Russell Westbrook, James Harden, Damian Lillard, CJ McCollum, Stephen Curry, Bradley Beal

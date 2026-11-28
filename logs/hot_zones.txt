@@ -1,0 +1,15 @@
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\hot_zones.py:83: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\hot_zones.py:112: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loaded 1,498,483 shots from 2015-16 to 2021-22
+
+Players vs the league (make % above what the league makes from the same spots):
+                   shots  make_pct  expected_pct  vs_league_pts
+player                                                         
+Russell Westbrook  11230      43.8          47.9           -4.1
+James Harden       10876      44.2          44.0            0.2
+LeBron James       10532      52.6          49.0            3.6
+Damian Lillard     10000      43.8          44.6           -0.7
+DeMar DeRozan       9845      47.6          45.4            2.2
+CJ McCollum         9772      45.6          43.1            2.5

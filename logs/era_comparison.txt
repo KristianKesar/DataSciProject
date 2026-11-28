@@ -1,0 +1,24 @@
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\era_comparison.py:83: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\era_comparison.py:107: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+C:\Users\krist\OneDrive\Documents\College\Year 4\DataProj\DataSciProject\era_comparison.py:124: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+2000-01 to 2004-05: 1,024,024 shots
+2017-18 to 2021-22: 1,055,700 shots
+
+By zone and era:
+                              share_pct                              make_pct                       points_per_shot                   
+era                  2000-01 to 2004-05 2017-18 to 2021-22 2000-01 to 2004-05 2017-18 to 2021-22 2000-01 to 2004-05 2017-18 to 2021-22
+zone                                                                                                                                  
+Rim (<4 ft)                       29.85              29.72              59.56              64.74               1.19               1.29
+Short mid (4-14 ft)               20.97              20.60              37.85              41.05               0.76               0.82
+Long mid (14 ft-arc)              30.95              12.47              39.32              40.70               0.79               0.81
+Corner three                       4.87               9.24              37.84              38.67               1.14               1.16
+Above-break three                 13.36              27.97              34.88              35.20               1.05               1.06
+
+Overall:
+                    make_pct  points_per_shot  three_share
+era                                                       
+2000-01 to 2004-05     0.444            0.953        0.182
+2017-18 to 2021-22     0.462            1.058        0.372

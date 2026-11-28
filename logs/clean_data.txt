@@ -1,0 +1,33 @@
+2000-01: 202,479 clean shots
+2001-02: 204,031 clean shots
+2002-03: 205,463 clean shots
+2003-04: 201,807 clean shots
+2004-05: 210,244 clean shots
+2005-06: 207,421 clean shots
+2006-07: 207,632 clean shots
+2007-08: 213,081 clean shots
+2008-09: 211,443 clean shots
+2009-10: 212,997 clean shots
+2010-11: 211,597 clean shots
+2011-12: 173,987 clean shots
+2012-13: 214,469 clean shots
+2013-14: 217,729 clean shots
+2014-15: 218,629 clean shots
+2015-16: 221,722 clean shots
+2016-17: 222,572 clean shots
+2017-18: 224,779 clean shots
+2018-19: 233,105 clean shots
+2019-20: 173,455 clean shots
+2020-21: 234,848 clean shots
+2021-22: 189,513 clean shots
+
+Season correction: moved 28,410 bubble-game shots from 2020-21 to 2019-20
+Score margin: pre-shot (leakage fix applied)
+
+Sample of shots_clean:
+ season  season_start     match_id         player team  shot_x  shot_y  distance_ft  is_three  quarter  seconds_left  score_margin  made
+2000-01          2000 200010310ATL    Baron Davis  CHH     8.3    20.2           22         0        1         689.0            -2     0
+2000-01          2000 200010310ATL Jamal Mashburn  CHH    35.9    15.8           16         0        1         641.0            -2     0
+2000-01          2000 200010310ATL    Baron Davis  CHH    24.0     5.0            0         0        1         638.0            -2     0
+2000-01          2000 200010310ATL Elden Campbell  CHH    15.4     5.9            9         0        1         576.0            -4     0
+2000-01          2000 200010310ATL   David Wesley  CHH    20.3    25.0           20         0        1         558.0            -4     1
